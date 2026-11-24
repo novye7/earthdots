@@ -1,0 +1,57 @@
+/* Original photograph, cropped in CSS so the supplied artwork stays reusable.
+   This layer is independent of the map and control styles. */
+.map-card {
+  isolation: isolate;
+}
+
+.map-card::before,
+.map-card::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url('./earth-orbit.jpg');
+  background-repeat: no-repeat;
+  mix-blend-mode: multiply;
+}
+
+/* A globe and its orbital dots emerge from the lower-right edge. */
+.map-card::before {
+  right: -24px;
+  bottom: -46px;
+  width: clamp(300px, 38vw, 540px);
+  aspect-ratio: 1;
+  background-size: 100% 100%;
+  opacity: .62;
+  mask-image: linear-gradient(135deg, transparent 38%, #000 74%);
+}
+
+/* One displaced slice echoes the globe without filling the workspace. */
+.map-card::after {
+  left: -28px;
+  bottom: 38px;
+  width: 148px;
+  height: 96px;
+  background-size: 380px 380px;
+  background-position: right bottom;
+  clip-path: polygon(0 28%, 100% 0, 82% 76%, 18% 100%);
+  transform: rotate(-18deg);
+  opacity: .28;
+  mask-image: linear-gradient(to right, #000, transparent);
+}
+
+/* Maps always sit above the decorative photo, including their hover targets. */
+.comparison-pair {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 760px) {
+  .map-card::before {
+    width: 300px;
+    right: -70px;
+    bottom: -40px;
+    opacity: .42;
+  }
+  .map-card::after { display: none; }
+}

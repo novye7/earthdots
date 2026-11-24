@@ -1,0 +1,55 @@
+name: Bug report
+description: Something does not work the way the documentation says it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this.
+
+        **Never paste an API key.** If you attach a JSONL export or a response, check it first: exports
+        contain the provider's response headers.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: If it also happens with the built-in simulation, say so. That makes it much easier to track down.
+      placeholder: |
+        1. Start a 10° run with …
+        2. Pause after a few seconds
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Earthdots version
+      description: The output of `earthdots --version`.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system, Python and browser
+      placeholder: macOS 15, Python 3.13, Firefox 145
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Provider and model
+      description: If the problem involves a real run. The base URL is enough; leave the key out.
+      placeholder: https://api.example.com/v1 · some-model-id
+  - type: textarea
+    id: details
+    attributes:
+      label: Error message or request details
+      description: The text of the error banner, or the request and response shown when you click the failed dot.
+      render: text

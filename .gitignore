@@ -1,0 +1,25 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+
+# Web
+node_modules/
+src/earthdots/web/
+web/dist/
+
+# Local data and working files
+runs/
+artifacts/
+.cache/
+.scratchpad/
+.claude/
+.DS_Store

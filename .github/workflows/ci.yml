@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests on Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check src scripts tests
+      - name: Test
+        # Every provider request in the suite is mocked; no test reaches the network.
+        run: uv run pytest -q
+
+  package:
+    name: Interface and package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+      - name: Build the interface
+        run: |
+          npm ci
+          npm run build
+      - name: Build the package
+        run: uv build
+      - name: Check that the wheel carries the interface and the data
+        run: |
+          unzip -l dist/*.whl > wheel-contents.txt
+          grep -q "earthdots/web/index.html" wheel-contents.txt
+          grep -q "earthdots/data/truth.json" wheel-contents.txt
+      - name: Run the packaged app
+        run: uvx --from "$(ls dist/*.whl)" earthdots --version

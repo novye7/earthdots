@@ -1,0 +1,94 @@
+name: Release
+
+# Pushing a tag such as v0.2.0 builds the package and publishes it to PyPI and to GitHub Releases.
+# PyPI access uses Trusted Publishing: register this repository, this workflow file and the `pypi`
+# environment as a publisher on PyPI once; no token is stored here.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: astral-sh/setup-uv@v10
+      - name: Check that the tag matches the package version
+        run: |
+          version=$(python3 -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match version $version in pyproject.toml" >&2
+            exit 1
+          fi
+      - name: Test
+        run: |
+          uv sync --locked
+          uv run ruff check src scripts tests
+          uv run pytest -q
+      - name: Build the interface
+        run: |
+          npm ci
+          npm run build
+      - name: Build the package
+        run: uv build
+      - name: Check that the wheel carries the interface and the data
+        run: |
+          unzip -l dist/*.whl > wheel-contents.txt
+          grep -q "earthdots/web/index.html" wheel-contents.txt
+          grep -q "earthdots/data/truth.json" wheel-contents.txt
+          uvx --from "$(ls dist/*.whl)" earthdots --version
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  pypi:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  github:
+    name: Publish to GitHub Releases
+    needs: pypi
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - name: Create the release from the changelog entry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v heading="## [$version]" '
+            index($0, heading) == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Earthdots $version" --notes-file release-notes.md
