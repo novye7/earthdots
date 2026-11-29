@@ -334,7 +334,7 @@ button.run-control:hover:not(:disabled) { color: rgba(54, 54, 54, 0.42); }
 .welcome-probe-tag[data-land="false"] .welcome-probe-label { color: #677682; }
 
 .welcome-hero { position: absolute; inset: 0; z-index: 2; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(18px, 2.4cqh, 28px); padding: 0 32px; text-align: center; }
-.welcome-hero h1 { margin: 0; max-width: 18ch; font-size: clamp(26px, 3.6cqw, 44px); font-weight: 700; letter-spacing: -.04em; line-height: 1.14; color: #262626; text-wrap: balance; }
+.welcome-hero h1 { margin: 0; max-width: 28ch; font-size: clamp(24px, 3.4cqw, 42px); font-weight: 700; letter-spacing: -.04em; line-height: 1.18; color: #262626; text-wrap: balance; }
 .welcome-actions { pointer-events: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .welcome-actions button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 7px; font-size: 13px; font-weight: 650; }
 .welcome-primary { background: #292929; color: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, .09); }
@@ -342,11 +342,12 @@ button.run-control:hover:not(:disabled) { color: rgba(54, 54, 54, 0.42); }
 .welcome-secondary { background: rgba(249, 249, 249, .86); border: 1px solid rgba(41, 41, 41, .12); color: #363636; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .welcome-secondary:hover:not(:disabled) { background: rgba(255, 255, 255, .95); border-color: rgba(41, 41, 41, .22); }
 
-.lang-switch { position: absolute; z-index: 3; left: 20px; bottom: 16px; display: flex; gap: 2px; font-size: 11px; font-weight: 600; }
+.lang-switch { position: absolute; z-index: 3; left: 20px; bottom: 16px; display: flex; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; }
 .map-card[data-comparing="true"] .lang-switch { left: 70px; bottom: 20px; }
-.lang-switch button { padding: 5px 7px; border-radius: 4px; color: rgba(54, 54, 54, .3); }
-.lang-switch button:hover { color: rgba(54, 54, 54, .6); }
+.lang-switch button, .lang-switch a { padding: 5px 7px; border-radius: 4px; color: rgba(54, 54, 54, .3); }
+.lang-switch button:hover, .lang-switch a:hover { color: rgba(54, 54, 54, .64); }
 .lang-switch button[aria-pressed="true"] { color: rgba(54, 54, 54, .62); background: #0000000a; }
+.lang-switch .github-link { display: inline-flex; align-items: center; justify-content: center; margin-left: 2px; padding: 5px 6px; }
 a.run-control { transition: color .2s var(--ease); }
 a.run-control:hover { color: rgba(54, 54, 54, 0.42); }
 button.run-control-alert { color: #c74e4e80; }

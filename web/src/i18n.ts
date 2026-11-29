@@ -68,7 +68,7 @@ const en = {
   save: 'Save', saving: 'Saving', edit: 'Edit {name}', remove: 'Remove {name}',
   keyNotice: 'Keys are stored in the local database on this computer and are only sent to the provider.',
   // Welcome
-  welcomeTitle: 'Earth, drawn from words alone.',
+  welcomeTitle: 'Do language models know what Earth looks like?',
   welcomeMap: 'Interactive dotted world map probing global coordinates',
   welcomeDemo: 'Run simulation', welcomeProvider: 'Add provider',
   // Misc
@@ -149,7 +149,7 @@ const zh: Record<Key, string> = {
   clearKey: '移除已保存的 Key', defaultParams: '默认附加请求参数（JSON）',
   save: '保存', saving: '保存中', edit: '编辑 {name}', remove: '移除 {name}',
   keyNotice: 'Key 保存在本机的本地数据库中，只会发送给对应的服务商。',
-  welcomeTitle: '只凭文字，点绘地球',
+  welcomeTitle: '语言模型，会知道地球长啥样吗？',
   welcomeMap: '可交互的点阵世界地图，实时探测全球坐标',
   welcomeDemo: '运行模拟演示', welcomeProvider: '添加 Provider',
   language: '语言', dismiss: '关闭提示', reconnecting: '连接中断，正在重连…',
