@@ -99,21 +99,3 @@ export function WorldMap({ grid, points, view, onSelect, focusedIndex, onFocusPo
     <div className="longitude-labels" aria-hidden="true"><span>180°W</span><span>90°W</span><span>0°</span><span>90°E</span><span>180°E</span></div>
   </div></div>;
 }
-
-export function IdlePrediction() {
-  const { t } = useI18n();
-  const dots: { x: number; y: number; radius: number }[] = [];
-  for (let latitude = -84; latitude <= 84; latitude += 7) {
-    const lat = latitude * Math.PI / 180;
-    for (let longitude = -90; longitude <= 90; longitude += 7) {
-      const lon = longitude * Math.PI / 180;
-      const depth = Math.cos(lat) * Math.cos(lon);
-      dots.push({ x: 200 + 86 * Math.cos(lat) * Math.sin(lon), y: 100 - 86 * Math.sin(lat), radius: .65 + depth * .7 });
-    }
-  }
-  return <div className="map-stage idle-prediction"><div className="world-wrap">
-    <svg viewBox="0 0 400 200" role="img" aria-label={t('idleGlobe')} className="idle-globe">
-      <g transform="rotate(-15 200 100)">{dots.map((dot, index) => <circle key={index} cx={dot.x} cy={dot.y} r={dot.radius} />)}</g>
-    </svg>
-  </div></div>;
-}

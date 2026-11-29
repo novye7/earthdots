@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowDownToLine, Bot, Braces, Check, ChevronDown, History, LayoutGrid, Loader2, Pause, Play, Plus, RefreshCw, RotateCcw, Trash2, X } from 'lucide-react';
 import '@fontsource-variable/lexend';
-import { IdlePrediction, WorldMap } from './Map';
+import { WorldMap } from './Map';
+import { WelcomeStage } from './WelcomeStage';
 import { MapMarker } from './MapMarker';
 import { RequestDetails } from './RequestDetails';
 import { RunMetrics } from './RunMetrics';
@@ -211,6 +212,7 @@ function App() {
 
   const modelOptions = useMemo(() => completedModels(runs), [runs]);
   const historyRuns = useMemo(() => runs.filter(isEvaluation), [runs]);
+  const welcome = historyLoaded && !selected && !run && !historyRuns.length;
 
   // Keep history progress and deletion guards current as the selected run changes.
   useEffect(() => {
@@ -227,8 +229,8 @@ function App() {
     return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', escape); };
   }, [menuOpen, panelOpen, historyOpen]);
 
-  // Before the first run, the truth map previews the grid chosen in the form.
-  const wantedStep = run?.step ?? form.step;
+  // On the welcome stage, keep the crisp 2° world grid; once a run is active, match its grid.
+  const wantedStep = run?.step ?? (welcome ? 2 : form.step);
   useEffect(() => {
     const controller = new AbortController();
     if (grid?.step !== wantedStep) setGrid(null);
@@ -370,49 +372,60 @@ function App() {
   }
 
   const pageLoading = !historyLoaded || !grid || !!selected && run?.id !== selected;
-  const welcome = historyLoaded && !selected && !run && !historyRuns.length;
+  const compactCorner = welcome && !compareMode;
   const accuracyTitle = run ? t('accuracyDetail', {
     balanced: percent(run.metrics.balanced_accuracy), area: percent(run.metrics.area_weighted_accuracy),
     land: percent(run.metrics.land_recall), water: percent(run.metrics.water_recall),
   }) : undefined;
   return <div className="app-shell showcase" data-run-state={run?.state ?? 'idle'}>
     <main className="showcase-workspace">
-      <section className="map-card" ref={cardRef} aria-label={t('mapRegion')} data-comparing={compareMode}>
+      <section className="map-card" ref={cardRef} aria-label={t('mapRegion')} data-comparing={compareMode} data-welcome={welcome}>
         <a className="brand brand-corner" href="/" aria-label={t('home')}><span className="brand-symbol">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</span>earthdots<span className="brand-period">.</span></a>
-        <div className="model-corner" ref={menuRef}>
-          <div className="model-tag" data-comparing={compareMode} data-open={menuOpen || panelOpen || historyOpen}>
-            <button type="button" className="model-tag-trigger" title={run ? runName(run) : undefined}
-              aria-label={compareMode ? t('chooseCompared') : t('chooseModel')}
-              aria-haspopup={compareMode ? 'dialog' : 'listbox'} aria-expanded={menuOpen}
-              onClick={() => { setPanel(null); setHistoryOpen(false); setMenuOpen(open => !open); }}>
-              <Bot size={30} aria-hidden="true" />
-              <span className="model-tag-name" ref={nameRef}
-                style={nameSize ? { fontSize: `${nameSize}px` } : undefined}>{compareMode ? t('modelsCount', { count: compareIds.length }) : run ? runName(run) : '—'}</span>
-              <ChevronDown size={22} className="chevron" aria-hidden="true" />
-            </button>
-            <button type="button" className="model-tag-compare" aria-label={compareMode ? t('exitCompare') : t('compare')}
-              title={compareMode ? t('exitCompare') : t('compare')} aria-pressed={compareMode}
-              onClick={() => {
-                setPanel(null); setHistoryOpen(false);
-                if (!compareMode) {
-                  const first = modelOptions.find(r => r.id === selected) ?? modelOptions[0];
-                  const second = modelOptions.find(r => r.id !== first?.id);
-                  setCompareIds([first, second].filter((r): r is Run => !!r).map(r => r.id));
-                  setMenuOpen(true);
-                } else setMenuOpen(false);
-                setCompareMode(mode => !mode);
-              }}><LayoutGrid size={22} aria-hidden="true" /></button>
-            <button type="button" className="model-tag-history" aria-label={t('history')} title={t('history')}
-              aria-haspopup="dialog" aria-expanded={historyOpen}
-              onClick={() => { setMenuOpen(false); setPanel(null); setHistoryOpen(open => !open); }}>
-              <History size={22} strokeWidth={2.2} aria-hidden="true" />
-            </button>
-            <button type="button" className="model-tag-add" aria-label={t('newRun')} title={t('newRun')}
-              aria-haspopup="dialog" aria-expanded={panelOpen}
-              onClick={() => { setMenuOpen(false); setHistoryOpen(false); setCompareMode(false); setPanel(open => open ? null : 'run'); }}>
-              <Plus size={24} aria-hidden="true" />
-            </button>
-          </div>
+        <div className="model-corner" ref={menuRef} data-compact={compactCorner}>
+          {compactCorner ? (
+            <div className="model-tag model-tag-compact" data-open={panelOpen}>
+              <button type="button" className="model-tag-new" aria-label={t('newRun')} title={t('newRun')}
+                aria-haspopup="dialog" aria-expanded={panelOpen}
+                onClick={() => { setMenuOpen(false); setHistoryOpen(false); setPanel(open => open ? null : 'run'); }}>
+                <Plus size={19} strokeWidth={2.2} aria-hidden="true" />
+                <span>{t('newRun')}</span>
+              </button>
+            </div>
+          ) : (
+            <div className="model-tag" data-comparing={compareMode} data-open={menuOpen || panelOpen || historyOpen}>
+              <button type="button" className="model-tag-trigger" title={run ? runName(run) : undefined}
+                aria-label={compareMode ? t('chooseCompared') : t('chooseModel')}
+                aria-haspopup={compareMode ? 'dialog' : 'listbox'} aria-expanded={menuOpen}
+                onClick={() => { setPanel(null); setHistoryOpen(false); setMenuOpen(open => !open); }}>
+                <Bot size={30} aria-hidden="true" />
+                <span className="model-tag-name" ref={nameRef}
+                  style={nameSize ? { fontSize: `${nameSize}px` } : undefined}>{compareMode ? t('modelsCount', { count: compareIds.length }) : run ? runName(run) : '—'}</span>
+                <ChevronDown size={22} className="chevron" aria-hidden="true" />
+              </button>
+              <button type="button" className="model-tag-compare" aria-label={compareMode ? t('exitCompare') : t('compare')}
+                title={compareMode ? t('exitCompare') : t('compare')} aria-pressed={compareMode}
+                onClick={() => {
+                  setPanel(null); setHistoryOpen(false);
+                  if (!compareMode) {
+                    const first = modelOptions.find(r => r.id === selected) ?? modelOptions[0];
+                    const second = modelOptions.find(r => r.id !== first?.id);
+                    setCompareIds([first, second].filter((r): r is Run => !!r).map(r => r.id));
+                    setMenuOpen(true);
+                  } else setMenuOpen(false);
+                  setCompareMode(mode => !mode);
+                }}><LayoutGrid size={22} aria-hidden="true" /></button>
+              <button type="button" className="model-tag-history" aria-label={t('history')} title={t('history')}
+                aria-haspopup="dialog" aria-expanded={historyOpen}
+                onClick={() => { setMenuOpen(false); setPanel(null); setHistoryOpen(open => !open); }}>
+                <History size={22} strokeWidth={2.2} aria-hidden="true" />
+              </button>
+              <button type="button" className="model-tag-add" aria-label={t('newRun')} title={t('newRun')}
+                aria-haspopup="dialog" aria-expanded={panelOpen}
+                onClick={() => { setMenuOpen(false); setHistoryOpen(false); setCompareMode(false); setPanel(open => open ? null : 'run'); }}>
+                <Plus size={24} aria-hidden="true" />
+              </button>
+            </div>
+          )}
           {menuOpen && compareMode && <ComparisonPicker options={modelOptions} selected={compareIds}
             onToggle={id => setCompareIds(ids => ids.includes(id) ? ids.filter(value => value !== id) : ids.length < MAX_COMPARISON_MODELS ? [...ids, id] : ids)} />}
           {menuOpen && !compareMode && <ModelMenu options={modelOptions} activeId={selected}
@@ -432,21 +445,9 @@ function App() {
                 : { ...current, providerId: next[0]?.id ?? DEMO, extra: null });
             }} />}
         </div>
-        {compareMode ? <ModelComparison exporting={exporting} onExport={exportImage} runs={compareIds.map(id => modelOptions.find(r => r.id === id)).filter((r): r is Run => !!r)} onSelect={setDetailPoint} /> : <div className="comparison-stage" aria-busy={pageLoading}><div className="comparison-pair" data-loading={pageLoading} key={run?.id ?? 'idle'}>
+        {compareMode ? <ModelComparison exporting={exporting} onExport={exportImage} runs={compareIds.map(id => modelOptions.find(r => r.id === id)).filter((r): r is Run => !!r)} onSelect={setDetailPoint} /> : welcome ? <WelcomeStage grid={grid} starting={starting} onStartDemo={() => startRun({ mode: 'demo', step: 2, concurrency: 20 })} onAddProvider={() => { setMenuOpen(false); setHistoryOpen(false); setPanel('add-provider'); }} /> : <div className="comparison-stage" aria-busy={pageLoading}><div className="comparison-pair" data-loading={pageLoading} key={run?.id ?? 'idle'}>
           <section className="comparison-pane" aria-label={t('predictionRegion')}>
-            {historyLoaded && !selected && !run ? <IdlePrediction /> : <WorldMap grid={grid} points={shownPoints} view="prediction" onSelect={setDetailPoint} focusedIndex={focusedPoint} onFocusPoint={setFocusedPoint} />}
-            {welcome && <div className="welcome">
-              <h1>{t('welcomeTitle')}</h1>
-              <p>{t('welcomeText')}</p>
-              <div className="welcome-actions">
-                <button type="button" className="welcome-primary" disabled={starting}
-                  onClick={() => startRun({ mode: 'demo', step: 2, concurrency: 20 })}>
-                  {starting ? <Loader2 size={15} className="spin" aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}{t('welcomeDemo')}</button>
-                <button type="button" className="welcome-secondary"
-                  onClick={() => { setMenuOpen(false); setHistoryOpen(false); setPanel('add-provider'); }}>
-                  <Plus size={15} aria-hidden="true" />{t('welcomeProvider')}</button>
-              </div>
-            </div>}
+            <WorldMap grid={grid} points={shownPoints} view="prediction" onSelect={setDetailPoint} focusedIndex={focusedPoint} onFocusPoint={setFocusedPoint} />
             <MapMarker view="prediction" stats={ribbonStats} />
             <div className="map-footer">
               {replaying ? <div className="replay-bar" key="replay">

@@ -18,7 +18,7 @@ const en = {
   confirmDelete: 'Delete', confirmDeleteGroup: 'Confirm deletion', cancel: 'Cancel', cancelDelete: 'Cancel deletion',
   // Map
   mapPrediction: 'Live prediction map', mapTruth: 'Ground-truth land and water map', mapErrors: 'Prediction error map', mapDiff: 'Prediction difference map',
-  mapPoints: '{label}, {count} points recorded', idleGlobe: 'Dotted globe waiting for a first run',
+  mapPoints: '{label}, {count} points recorded',
   pointRetryWait: 'Waiting to retry', pointInFlight: 'In flight', pointFailed: 'Failed', pointPending: 'Not tested',
   mapRegion: 'Evaluation maps', predictionRegion: 'Prediction map', truthRegion: 'Ground-truth map', diffRegion: 'Difference map',
   // Footer
@@ -68,9 +68,9 @@ const en = {
   save: 'Save', saving: 'Saving', edit: 'Edit {name}', remove: 'Remove {name}',
   keyNotice: 'Keys are stored in the local database on this computer and are only sent to the provider.',
   // Welcome
-  welcomeTitle: 'How does a blind model see the Earth?',
-  welcomeText: 'Earthdots asks a language model one question per coordinate — land or water? — and draws the map from its answers.',
-  welcomeDemo: 'Run the simulation', welcomeProvider: 'Add a provider',
+  welcomeTitle: 'Earth, drawn from words alone.',
+  welcomeMap: 'Interactive dotted world map probing global coordinates',
+  welcomeDemo: 'Run simulation', welcomeProvider: 'Add provider',
   // Misc
   language: 'Language', dismiss: 'Dismiss', reconnecting: 'Connection lost. Reconnecting…',
   requestFailed: 'Request failed', exportFailed: 'Image export failed', drawFailed: 'Could not draw the map',
@@ -106,7 +106,7 @@ const zh: Record<Key, string> = {
   deleteRun: '删除 {name} 的评测', deleteHint: '删除该评测', pauseFirstHint: '请先暂停当前任务',
   confirmDelete: '确认删除', confirmDeleteGroup: '确认删除', cancel: '取消', cancelDelete: '取消删除',
   mapPrediction: '实时预测地图', mapTruth: '真实陆水地图', mapErrors: '预测误差地图', mapDiff: '预测差异地图',
-  mapPoints: '{label}，已记录 {count} 个点', idleGlobe: '等待首次评测的点阵地球',
+  mapPoints: '{label}，已记录 {count} 个点',
   pointRetryWait: '等待重试', pointInFlight: '请求中', pointFailed: '异常', pointPending: '待测',
   mapRegion: '评测地图', predictionRegion: '预测地图', truthRegion: '真值地图', diffRegion: '差异地图',
   accuracy: '准确率 {value}', noAccuracy: '暂无准确率',
@@ -149,8 +149,8 @@ const zh: Record<Key, string> = {
   clearKey: '移除已保存的 Key', defaultParams: '默认附加请求参数（JSON）',
   save: '保存', saving: '保存中', edit: '编辑 {name}', remove: '移除 {name}',
   keyNotice: 'Key 保存在本机的本地数据库中，只会发送给对应的服务商。',
-  welcomeTitle: '看不见地球的模型，会如何描绘它？',
-  welcomeText: 'Earthdots 对每个坐标只问模型一个问题：陆地还是水域？再用它的回答画出一张地图。',
+  welcomeTitle: '只凭文字，点绘地球',
+  welcomeMap: '可交互的点阵世界地图，实时探测全球坐标',
   welcomeDemo: '运行模拟演示', welcomeProvider: '添加 Provider',
   language: '语言', dismiss: '关闭提示', reconnecting: '连接中断，正在重连…',
   requestFailed: '请求失败', exportFailed: '图片导出失败', drawFailed: '无法绘制地图',
