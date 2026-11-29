@@ -113,7 +113,7 @@ Key 放在 `Authorization: Bearer` 请求头中，只发送到该 Provider 自�
 | xAI | `https://api.x.ai/v1` | `XAI_API_KEY` |
 | Ollama | `http://localhost:11434/v1` | 无 |
 | LM Studio | `http://localhost:1234/v1` | 无 |
-| TypeSafe System One | 你自己的地址 | `TYPESAFE_API_KEY` |
+| TypeSafe System One | `https://api.typesafe.ai/v1` | `TYPESAFE_API_KEY` |
 
 预设只负责填好表单。在你保存并使用这个 Provider 之前，不会连接任何服务，而且每个字段都可以修改。
 
@@ -139,7 +139,7 @@ Ollama、LM Studio、llama.cpp 的 server、vLLM 以及类似的工具，都会�
 
 ## TypeSafe System One
 
-System One 是另一种类型的 API：它不是聊天，而是给模型一段状态和一道选择题，模型返回它的选择，并给出每个选项的概率。接口类型选择“TypeSafe System One”，然后填入你的端点的 Base URL。
+System One 是另一种类型的 API：它不是聊天，而是给模型一段状态和一道选择题，模型返回它的选择，并给出每个选项的概率。选择“TypeSafe System One”预设即可自动填入官方 Base URL（或将接口类型设为“TypeSafe System One”并填写自建端点地址）。
 
 每个坐标对应一次 `POST {base URL}/systemone`：
 

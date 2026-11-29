@@ -61,7 +61,7 @@ PRESETS = [
     {"id": "lmstudio", "name": "LM Studio", "kind": "openai",
      "base_url": "http://localhost:1234/v1", "key_env": "", "extra_body": {}},
     {"id": "systemone", "name": "TypeSafe System One", "kind": "systemone",
-     "base_url": "", "key_env": "TYPESAFE_API_KEY", "extra_body": {}},
+     "base_url": "https://api.typesafe.ai/v1", "key_env": "TYPESAFE_API_KEY", "extra_body": {}},
 ]
 
 

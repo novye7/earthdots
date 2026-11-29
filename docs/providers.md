@@ -126,7 +126,7 @@ next to any result you publish.
 | xAI | `https://api.x.ai/v1` | `XAI_API_KEY` |
 | Ollama | `http://localhost:11434/v1` | none |
 | LM Studio | `http://localhost:1234/v1` | none |
-| TypeSafe System One | yours | `TYPESAFE_API_KEY` |
+| TypeSafe System One | `https://api.typesafe.ai/v1` | `TYPESAFE_API_KEY` |
 
 A preset only fills in the form. Nothing is contacted until you save the provider and use it, and every
 field can be changed.
@@ -157,8 +157,8 @@ machine. Add them with their preset or as a custom provider and leave the key em
 ## TypeSafe System One
 
 System One is a different kind of API: instead of chatting, the model is given a piece of state and a
-multiple-choice question, and returns its choice with a probability for each option. Choose
-*TypeSafe System One* as the API type and enter the base URL of your endpoint.
+multiple-choice question, and returns its choice with a probability for each option. Choose the
+*TypeSafe System One* preset (or set *API type* to *TypeSafe System One* with your own base URL).
 
 Each coordinate is one `POST {base URL}/systemone`:
 
