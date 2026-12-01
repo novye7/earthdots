@@ -12,7 +12,7 @@ button:disabled { cursor: default; opacity: .42; }
 button:not(:disabled), a { transition: background .18s, color .18s, border-color .18s; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #999; outline-offset: 3px; }
 a { color: inherit; text-decoration: none; }
-.brand { display: inline-flex; align-items: center; font-size: 32px; font-weight: 650; letter-spacing: -1.7px; line-height: 1; }
+.brand { display: inline-flex; align-items: center; font-size: inherit; font-weight: 650; letter-spacing: inherit; line-height: 1; }
 .brand-period { color: #949494; }
 .brand-symbol { display: grid; grid-template-columns: repeat(3, 4px); gap: 4px; margin-right: 13px; }
 .brand-symbol i { width: 4px; height: 4px; border-radius: 50%; background: #393939; }
@@ -114,7 +114,9 @@ button.run-control:hover:not(:disabled) { color: rgba(54, 54, 54, 0.42); }
   .comparison-side { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; row-gap: 20px; }
 }
 /* Centered against the 64px model tag: 12px padding + 40px line box + 12px padding. */
-.brand-corner { position: absolute; top: 0; left: 0; z-index: 10; padding: 12px 14px 12px 18px; font-size: 40px; letter-spacing: -1.6px; }
+.brand-corner { display: flex; align-items: center; gap: 6px; position: absolute; top: 0; left: 0; z-index: 10; padding: 12px 14px 12px 18px; font-size: 40px; letter-spacing: -1.6px; }
+.github-link { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 5px; color: #575757; }
+.github-link:is(:hover, :focus-visible) { color: #242424; background: #00000009; }
 .brand-corner .brand-symbol { grid-template-columns: repeat(3, .133333em); gap: .133333em; margin-right: .433333em; }
 .brand-corner .brand-symbol i { width: .133333em; height: .133333em; }
 .model-corner { position: absolute; top: 0; right: 0; z-index: 10; display: flex; align-items: center; }
@@ -215,7 +217,11 @@ button.run-control:hover:not(:disabled) { color: rgba(54, 54, 54, 0.42); }
   .model-tag-trigger { padding-left: 18px; }
   .model-tag-add, .model-tag-history { width: 58px; }
   .run-metrics { gap: 8px; font-size: clamp(12px, 3.6vw, 27px); }
-  .brand-corner { padding: 8px 10px 8px 14px; font-size: clamp(28px, 10.26vw, 40px); }
+  .brand-corner { min-height: 48px; gap: 4px; padding: 8px 0 8px 14px; font-size: clamp(22px, calc(20vw - 42px), 40px); }
+}
+
+@media (min-width: 761px) and (max-width: 850px) {
+  .map-card:has(.model-corner[data-compact="false"]) .brand-corner { font-size: clamp(26px, calc(16vw - 94px), 40px); }
 }
 
 /* The extra control extends the tag, preserving the model selector width. */
@@ -344,10 +350,9 @@ button.run-control:hover:not(:disabled) { color: rgba(54, 54, 54, 0.42); }
 
 .lang-switch { position: absolute; z-index: 3; left: 20px; bottom: 16px; display: flex; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; }
 .map-card[data-comparing="true"] .lang-switch { left: 70px; bottom: 20px; }
-.lang-switch button, .lang-switch a { padding: 5px 7px; border-radius: 4px; color: rgba(54, 54, 54, .3); }
-.lang-switch button:hover, .lang-switch a:hover { color: rgba(54, 54, 54, .64); }
+.lang-switch button { padding: 5px 7px; border-radius: 4px; color: rgba(54, 54, 54, .3); }
+.lang-switch button:hover { color: rgba(54, 54, 54, .64); }
 .lang-switch button[aria-pressed="true"] { color: rgba(54, 54, 54, .62); background: #0000000a; }
-.lang-switch .github-link { display: inline-flex; align-items: center; justify-content: center; margin-left: 2px; padding: 5px 6px; }
 a.run-control { transition: color .2s var(--ease); }
 a.run-control:hover { color: rgba(54, 54, 54, 0.42); }
 button.run-control-alert { color: #c74e4e80; }

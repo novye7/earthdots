@@ -8,7 +8,7 @@ const en = {
   // Run states
   stateRunning: 'Running', statePausing: 'Saving', statePaused: 'Paused', stateCompleted: 'Completed', stateNeedsAttention: 'Needs attention',
   // Header
-  home: 'Earthdots home', chooseModel: 'Choose a model', chooseCompared: 'Choose models to compare',
+  home: 'Earthdots home', githubRepo: 'Earthdots on GitHub', chooseModel: 'Choose a model', chooseCompared: 'Choose models to compare',
   compare: 'Compare models', exitCompare: 'Exit comparison', history: 'Run history', newRun: 'New run',
   modelsCount: '{count} models', completedModels: 'Models with completed runs',
   noCompleted: 'No completed runs yet', noRuns: 'No runs yet',
@@ -98,7 +98,7 @@ const zh: Record<Key, string> = {
   land: '陆地', water: '水域',
   viewComparison: '对比', viewPrediction: '预测', viewTruth: '真值', viewErrors: '误差', viewDiff: '差异',
   stateRunning: '运行中', statePausing: '保存中', statePaused: '已暂停', stateCompleted: '已完成', stateNeedsAttention: '有异常待处理',
-  home: 'Earthdots 首页', chooseModel: '选择模型', chooseCompared: '选择对比模型',
+  home: 'Earthdots 首页', githubRepo: 'Earthdots 的 GitHub 仓库', chooseModel: '选择模型', chooseCompared: '选择对比模型',
   compare: '模型对比', exitCompare: '退出模型对比', history: '历史评测', newRun: '新建评测',
   modelsCount: '{count} 个模型', completedModels: '已完成评测的模型',
   noCompleted: '暂无已完成的评测', noRuns: '暂无评测记录',

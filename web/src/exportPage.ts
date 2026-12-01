@@ -106,7 +106,7 @@ export async function exportPage(source: HTMLElement, filename: string) {
       pixelRatio: 2, width: rect.width, height: rect.height,
       fontEmbedCSS: await fontCSS,
       style: { margin: '0' },
-      filter: node => !(node instanceof Element && node.matches('.model-corner,.map-footer-actions,.comparison-export,.map-marker-stats,.map-target,.latitude-labels,.longitude-labels,.lang-switch,.welcome')),
+      filter: node => !(node instanceof Element && node.matches('.model-corner,.map-footer-actions,.comparison-export,.map-marker-stats,.map-target,.latitude-labels,.longitude-labels,.lang-switch,.github-link,.welcome')),
     });
     if (!blob) throw new Error(t('exportFailed'));
     const url = URL.createObjectURL(blob);
